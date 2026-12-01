@@ -1,0 +1,131 @@
+NOTE detail [01-elements] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [01-elements] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     Titre h1 « Masse » dans le selecteur
+OK     Selecteur : Accueil + 11 applis dans l'ordre (Accueil, Check, Index, Access, Trame, Linear, Format, Joint, Masse, Membrane, Strate, Maquette)
+NOTE detail [02-selecteur] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [02-selecteur] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [02-selecteur] chevauchement button.btn.btn-sm « + Nouveau » / a.relative.flex « AccueilToutes les applis, »
+NOTE detail [02-selecteur] chevauchement button.btn.btn-sm « + Nouveau » / a.relative.flex « CheckNotes & tâches »
+NOTE detail [02-selecteur] chevauchement input.field.mt-3 «  » / a.relative.flex « CheckNotes & tâches »
+NOTE detail [02-selecteur] chevauchement input.field.mt-3 «  » / a.relative.flex « IndexFiches techniques »
+NOTE detail [02-selecteur] chevauchement button.w-full.rounded-md « Cassette alu1'200 × 3'000 » / a.relative.flex « AccessAnnuaire fournisseu »
+NOTE detail [02-selecteur] chevauchement button.w-full.rounded-md « Cassette alu1'200 × 3'000 » / a.relative.flex « TrameRépartition de perça »
+NOTE detail [02-selecteur] chevauchement button.w-full.rounded-md « Élément 21'200 × 3'000 mm » / a.relative.flex « TrameRépartition de perça »
+NOTE detail [02-selecteur] chevauchement button.w-full.rounded-md « Élément 21'200 × 3'000 mm » / a.relative.flex « LinearMise en barre »
+NOTE detail [02-selecteur] chevauchement button.w-full.rounded-md « Élément 21'200 × 3'000 mm » / a.relative.flex « FormatDébit de panneaux »
+NOTE detail [02-selecteur] chevauchement button.w-full.rounded-md « Élément 31'200 × 3'000 mm » / a.relative.flex « FormatDébit de panneaux »
+NOTE detail [02-selecteur] chevauchement button.w-full.rounded-md « Élément 31'200 × 3'000 mm » / a.relative.flex « JointDilatation et joints »
+NOTE detail [02-selecteur] chevauchement input.field.mt-1 «  » / a.relative.flex « IndexFiches techniques »
+NOTE detail [02-selecteur] chevauchement input.field.mt-1 «  » / a.relative.flex « AccessAnnuaire fournisseu »
+NOTE detail [02-selecteur] chevauchement input.field.mt-1 «  » / a.relative.flex « TrameRépartition de perça »
+NOTE detail [02-selecteur] chevauchement input.field.mt-1 «  » / a.relative.flex « LinearMise en barre »
+NOTE detail [02-selecteur] chevauchement select.field.mt-1 « — Choisir un matériau —Al » / a.relative.flex « MaquetteMaquettes IFC »
+OK     Pied de page (Masse v2.34 · À propos · 2026 · Sauvegarde · Raccourcis · Suggestion / bug)
+OK     Fenetre À propos
+NOTE detail [03-a-propos] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [03-a-propos] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     Format suisse dans la liste « 1'200 × 3'000 mm »
+OK     Accessibilite Elements : aucun defaut grave
+OK     Largeur negative signalee
+OK     Largeur negative : enregistrement refuse (La largeur doit être supérieure à 0.)
+OK     Calcul dans un champ : 600*2 devient 1200 (1200)
+OK     Composition de verre « abc » signalee
+NOTE detail [04-saisie-invalide] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [04-saisie-invalide] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     Verre : pas de champ Faces / couches, épaisseur de verre affichée
+OK     Quitter avec des modifs : fenetre Épure
+NOTE detail [05-quitter-modifs] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [05-quitter-modifs] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [05-quitter-modifs] chevauchement select.field.mt-1 « — Choisir un matériau —Al » / button.inline-flex.items-center « Rester »
+NOTE detail [05-quitter-modifs] chevauchement select.field.mt-1 « — Choisir un matériau —Al » / button.inline-flex.items-center « Abandonner »
+NOTE detail [05-quitter-modifs] chevauchement input.field.num «  » / button.inline-flex.items-center « Abandonner »
+OK     « Rester » garde la page
+OK     Sans compte : l'enregistrement ouvre la connexion
+OK     Mauvais mot de passe : message clair
+OK     Bon mot de passe : connecte, aucune erreur (Élément enregistré. | La largeur doit être supérieure à 0.)
+OK     Element enregistre
+OK     Noter dans Check : ouvre Check avec l'élément, ses dimensions et son poids (https://outils-hn.github.io/Check/?noter=Élément Cassette alu (1250 x 3000 mm) : 228 kg)
+OK     Fiche PDF telechargee (Fiche poids - Cassette alu.pdf)
+OK     Supprimer : fenetre Épure
+NOTE detail [06-supprimer] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [06-supprimer] libelle sur 2 lignes button.bandeau-btn : Se déconnecter
+OK     Aucune fenetre native du navigateur (0)
+OK     Hors ligne : copie locale affichee (5467 ms)
+NOTE detail [07-hors-ligne-copie] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [07-hors-ligne-copie] libelle sur 2 lignes button.bandeau-btn : Se déconnecter
+NOTE detail [09-telephone] orphelin « : » dans p.mt-2.text-xs : · Dernière modification :
+NOTE detail [09-telephone] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [09-telephone] hors ecran a.bandeau-onglet : Corbeille & sauvegarde
+NOTE detail [09-telephone] chevauchement a.bandeau-onglet « Matériaux » / button.bandeau-btn « Se connecter »
+NOTE detail [09-telephone] chevauchement a.bandeau-onglet « Listes » / button.bandeau-btn « Se connecter »
+NOTE detail [09-telephone] chevauchement a.bandeau-onglet « Listes » / button.bandeau-icone «  »
+NOTE detail [09-telephone] chevauchement a.bandeau-onglet « Corbeille & sauvegarde » / button.bandeau-icone «  »
+OK     Telephone : aucun debordement horizontal (0 px A.bandeau-onglet)
+OK     Telephone : cibles tactiles assez grandes
+OK     Accessibilite telephone : aucun defaut
+OK     Bouton « Se connecter » ouvre la fenetre de connexion
+OK     Telephone : liste avec nom d'element tres long sans debordement (0 px)
+OK     Telephone : fenetre « Connexion » sans debordement (0 px ;  ; page 0)
+NOTE detail [10-Connexion] orphelin « nord-est » dans div.font-medium : Cassette aluminium thermolaquée perforée avec isolation lain
+NOTE detail [10-Connexion] orphelin « : » dans p.mt-2.text-xs : · Dernière modification :
+NOTE detail [10-Connexion] orphelin « : » dans p.text-xs.text-muted-foreground : (un collègue doit ensuite le valider). Mot de passe oublié :
+NOTE detail [10-Connexion] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [10-Connexion] hors ecran a.bandeau-onglet : Corbeille & sauvegarde
+NOTE detail [10-Connexion] chevauchement a.bandeau-onglet « Matériaux » / button.bandeau-btn « Se connecter »
+NOTE detail [10-Connexion] chevauchement a.bandeau-onglet « Listes » / button.bandeau-btn « Se connecter »
+NOTE detail [10-Connexion] chevauchement a.bandeau-onglet « Listes » / button.bandeau-icone «  »
+NOTE detail [10-Connexion] chevauchement a.bandeau-onglet « Corbeille & sauvegarde » / button.bandeau-icone «  »
+NOTE detail [10-Connexion] chevauchement button.w-full.rounded-md « Élément 31'200 × 3'000 mm » / input.field.mt-1 «  »
+NOTE detail [10-Connexion] chevauchement button.btn « Dupliquer » / a.underline.underline-offset-2 « depuis Index »
+NOTE detail [10-Connexion] chevauchement button.btn.btn-danger « Supprimer » / button.btn « Annuler »
+NOTE detail [10-Connexion] chevauchement button.btn.btn-danger « Supprimer » / button.btn.btn-primary « Se connecter »
+OK     Telephone : fenetre « Supprimer element nom long » sans debordement (0 px ;  ; page 0)
+NOTE detail [10-Supprimer-element-nom-long] orphelin « nord-est » dans div.font-medium : Cassette aluminium thermolaquée perforée avec isolation lain
+NOTE detail [10-Supprimer-element-nom-long] orphelin « : » dans p.mt-2.text-xs : · Dernière modification :
+NOTE detail [10-Supprimer-element-nom-long] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [10-Supprimer-element-nom-long] hors ecran a.bandeau-onglet : Corbeille & sauvegarde
+NOTE detail [10-Supprimer-element-nom-long] chevauchement a.bandeau-onglet « Matériaux » / button.bandeau-btn « Se connecter »
+NOTE detail [10-Supprimer-element-nom-long] chevauchement a.bandeau-onglet « Listes » / button.bandeau-btn « Se connecter »
+NOTE detail [10-Supprimer-element-nom-long] chevauchement a.bandeau-onglet « Listes » / button.bandeau-icone «  »
+NOTE detail [10-Supprimer-element-nom-long] chevauchement a.bandeau-onglet « Corbeille & sauvegarde » / button.bandeau-icone «  »
+NOTE detail [10-Supprimer-element-nom-long] chevauchement button.btn « Dupliquer » / button.inline-flex.items-center « Annuler »
+NOTE detail [10-Supprimer-element-nom-long] chevauchement button.btn.btn-danger « Supprimer » / button.inline-flex.items-center « Annuler »
+OK     Telephone : fenetre « A propos » sans debordement (0 px ;  ; page 0)
+NOTE detail [10-A-propos] orphelin « nord-est » dans div.font-medium : Cassette aluminium thermolaquée perforée avec isolation lain
+NOTE detail [10-A-propos] orphelin « : » dans p.mt-2.text-xs : · Dernière modification :
+NOTE detail [10-A-propos] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [10-A-propos] hors ecran a.bandeau-onglet : Corbeille & sauvegarde
+NOTE detail [10-A-propos] chevauchement a.bandeau-onglet « Matériaux » / button.bandeau-btn « Se connecter »
+NOTE detail [10-A-propos] chevauchement a.bandeau-onglet « Listes » / button.bandeau-btn « Se connecter »
+NOTE detail [10-A-propos] chevauchement a.bandeau-onglet « Listes » / button.bandeau-icone «  »
+NOTE detail [10-A-propos] chevauchement a.bandeau-onglet « Corbeille & sauvegarde » / button.bandeau-icone «  »
+OK     Hors ligne sans copie : message et bouton Réessayer (6016 ms)
+NOTE detail [08-hors-ligne-vide] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [08-hors-ligne-vide] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     50 composants / 207 materiaux : saisie fluide (< 300 ms par frappe) (85 / 82 / 79 ms)
+NOTE detail [10-materiaux] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [10-materiaux] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     Accessibilite Matériaux : aucun defaut grave
+NOTE detail [10-listes] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [10-listes] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     Accessibilite Listes : aucun defaut grave
+NOTE detail [10-corbeille] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [10-corbeille] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     Accessibilite Corbeille : aucun defaut grave
+OK     Sans compte : pas d'export JSON, message « compte requis »
+OK     Fiche Index choisie et affichée
+OK     Lien direct vers la fiche dans Index (https://outils-hn.github.io/Index/?fiche=fiche-alu)
+OK     Lien enregistré avec le matériau ("fiche-alu")
+OK     Bandeau : email seul
+OK     Deconnexion : retour au bouton Se connecter
+OK     Compte non valide : bandeau « à valider »
+OK     Compte non valide : enregistrement refuse avec message (Votre compte Index n'est pas encore valide : un administrateur doit l'approuver.)
+NOTE detail [31-compte-non-valide] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [31-compte-non-valide] libelle sur 2 lignes button.bandeau-btn : Se déconnecter
+OK     Connexion depuis le bandeau
+OK     Mode sombre retenu
+NOTE detail [20-sombre] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [20-sombre] libelle sur 2 lignes button.bandeau-btn : Se connecter
+NOTE detail [21-sombre-listes] libelle sur 2 lignes button.bandeau-btn.!hidden : RechercherCtrl K
+NOTE detail [21-sombre-listes] libelle sur 2 lignes button.bandeau-btn : Se connecter
+OK     PDF : aucun nom d'auteur
