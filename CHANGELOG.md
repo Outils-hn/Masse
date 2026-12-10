@@ -4,6 +4,10 @@ Le numéro de version se met à jour dans `src/lib/version.ts` (pied de page et 
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil.
 
+## 2.35 — 10 décembre 2026
+
+- Nouveauté : Repère, la nouvelle appli qui colorie les pièces d'un plan PDF par tâche, apparaît dans la liste des applis.
+
 ## 2.34 — 18 novembre 2026
 
 - Nouveauté : les champs de saisie acceptent les petits calculs, par exemple « 0.157*0.980 » ou « (2+3)*1,5 » (opérateurs + - * × / et parenthèses). Le résultat remplace le calcul quand on quitte le champ.

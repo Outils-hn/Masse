@@ -19,6 +19,7 @@ const APPLIS = [
   { nom: "Membrane", role: "Étanchéité", url: "https://outils-hn.github.io/Membrane/", couleur: "#B45309" },
   { nom: "Strate", role: "Épaisseurs d'isolation", url: "https://outils-hn.github.io/Strate/", couleur: "#D4A20B" },
   { nom: "Maquette", role: "Maquettes IFC", url: "https://outils-hn.github.io/Maquette/", couleur: "#4D7C0F" },
+  { nom: "Repère", role: "Synoptique des plans", url: "https://outils-hn.github.io/Repere/", couleur: "#C026D3" },
 ] as const;
 
 
