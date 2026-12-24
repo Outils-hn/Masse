@@ -52,7 +52,7 @@ function MaterialsPage() {
         message:
           `Ce matériau est utilisé dans ${els.length} élément(s) : ${els.join(", ")}.\n` +
           `Passer de « ${MODES[before.mode].label} » à « ${MODES[edit.mode].label} » va modifier leur poids et les champs à saisir.\n\n` +
-          "Astuce : dupliquez plutôt le matériau.",
+          "Astuce : duplique plutôt le matériau.",
         confirm: "Changer quand même",
         danger: true,
       }))) return;
@@ -66,7 +66,7 @@ function MaterialsPage() {
   };
   const del = async (m: Material) => {
     if (used.has(m.id)) { toast.error("Ce matériau est utilisé dans un élément : suppression impossible."); return; }
-    if (!(await ask({ title: `Mettre « ${m.name} » à la corbeille ?`, message: "Vous pourrez le restaurer pendant 30 jours.", confirm: "Mettre à la corbeille", danger: true }))) return;
+    if (!(await ask({ title: `Mettre « ${m.name} » à la corbeille ?`, message: "Tu pourras le restaurer pendant 30 jours.", confirm: "Mettre à la corbeille", danger: true }))) return;
     const r = await write("set_deleted", { p_table: "materials", p_id: m.id, p_deleted: true });
     if (r) {
       toast.success("Matériau mis à la corbeille.");
@@ -108,7 +108,7 @@ function MaterialsPage() {
             <label className="text-xs text-muted-foreground">Source
               <input className="field mt-1 text-foreground" value={edit.source} placeholder="ex. fiche technique Rockwool 2025" onChange={(e) => setEdit({ ...edit, source: e.target.value })} />
               {/à vérifier/i.test(edit.source) && (
-                <span className="mt-1 block text-[0.7rem] text-[color:var(--warning)]">Remplacez par la référence de votre fiche technique pour retirer « À vérifier ».</span>
+                <span className="mt-1 block text-[0.7rem] text-[color:var(--warning)]">Remplace par la référence de ta fiche technique pour retirer « À vérifier ».</span>
               )}
             </label>
             <label className="text-xs text-muted-foreground lg:col-span-2">Note

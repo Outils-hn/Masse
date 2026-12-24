@@ -49,7 +49,7 @@ export function useCompte(): Etat {
 export async function connexion(email: string, motDePasse: string): Promise<string | null> {
   const { error } = await db.auth.signInWithPassword({ email: email.trim(), password: motDePasse });
   if (!error) return null;
-  return /invalid login/i.test(error.message) ? "Email ou mot de passe incorrect." : /confirm/i.test(error.message) ? "Adresse email pas encore confirmée : ouvrez le lien reçu par email." : error.message;
+  return /invalid login/i.test(error.message) ? "Email ou mot de passe incorrect." : /confirm/i.test(error.message) ? "Adresse email pas encore confirmée : ouvre le lien reçu par email." : error.message;
 }
 export const deconnexion = () => db.auth.signOut();
 
@@ -64,7 +64,7 @@ function demanderConnexion(): Promise<boolean> {
 }
 export async function seConnecter() { await demanderConnexion(); }
 
-const OFFLINE_MSG = "Base injoignable : vérifiez la connexion, rien n'a été enregistré.";
+const OFFLINE_MSG = "Base injoignable : vérifie la connexion, rien n'a été enregistré.";
 const isNetwork = (e: { message?: string } | null | undefined) => /fetch|network|Load failed/i.test(e?.message ?? "");
 
 /** Appelle une fonction d'ecriture reservee aux comptes valides. Renvoie le resultat, ou null si annule / refuse. */
@@ -117,7 +117,7 @@ export function ConnexionDialog() {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => close(false)} onKeyDown={(e) => e.key === "Escape" && close(false)}>
       <div className="panel w-full max-w-sm p-5 shadow-lg" role="dialog" aria-modal="true" aria-labelledby="connexion-titre" onClick={(e) => e.stopPropagation()}>
         <h2 id="connexion-titre" className="text-base font-semibold">Connexion</h2>
-        <p className="mt-2 text-sm text-muted-foreground">La consultation est libre. Pour modifier, connectez-vous avec votre compte Index (mêmes email et mot de passe).</p>
+        <p className="mt-2 text-sm text-muted-foreground">La consultation est libre. Pour modifier, connecte-toi avec ton compte Index (mêmes email et mot de passe).</p>
         <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
           <label className="block text-sm">Email
             <input id="c-email" type="email" autoComplete="username" autoFocus className="field mt-1" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -143,6 +143,6 @@ export function ConnexionDialog() {
 /** Fichier JSON (sauvegarde) : export ET import reserves aux comptes connectes. */
 export function jsonPermis(): boolean {
   if (etat.uid) return true;
-  toast.message("Fichier JSON : compte requis", { description: "Sans compte, on ne peut ni exporter ni importer de fichier JSON. Connectez-vous avec votre compte Index." });
+  toast.message("Fichier JSON : compte requis", { description: "Sans compte, on ne peut ni exporter ni importer de fichier JSON. Connecte-toi avec ton compte Index." });
   return false;
 }

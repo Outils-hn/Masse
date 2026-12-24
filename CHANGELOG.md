@@ -4,6 +4,11 @@ Le numéro de version se met à jour dans `src/lib/version.ts` (pied de page et 
 
 Chaque version qui change quelque chose de visible pour l'équipe a une puce « Nouveauté : … », en langage courant : c'est la seule phrase affichée sur la page « Nouveautés » de l'Accueil.
 
+## 2.37 — 24 décembre 2026
+
+- Nouveauté : aucun élément n'est ouvert au départ : tu choisis dans la liste ou tu en crées un, sans risque de modifier celui d'un collègue.
+- Nouveauté : l'appli te tutoie partout, comme les autres.
+
 ## 2.36 — 24 décembre 2026
 
 - Nouveauté : une valeur négative n'affiche plus un poids négatif, et l'écran précise que le poids total est arrondi au kg supérieur, comme sur la fiche PDF.
