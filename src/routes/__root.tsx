@@ -53,7 +53,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           La page n'a pas pu s'afficher
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Un problème est survenu. Vous pouvez réessayer ou revenir à l'accueil.
+          Un problème est survenu. Tu peux réessayer ou revenir à l'accueil.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button

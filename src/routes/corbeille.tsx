@@ -10,7 +10,7 @@ export const Route = createFileRoute("/corbeille")({
   head: () => ({
     meta: [
       { title: "Corbeille et sauvegarde — Masse" },
-      { name: "description", content: "Restaurez les éléments supprimés et sauvegardez vos données en JSON." },
+      { name: "description", content: "Restaure les éléments supprimés et sauvegarde tes données en JSON." },
       { property: "og:title", content: "Corbeille et sauvegarde — Masse" },
       { property: "og:description", content: "Corbeille 30 jours et export / import JSON." },
     ],
@@ -96,7 +96,7 @@ function TrashPage() {
       </section>
       <section id="sauvegarde" className="panel scroll-mt-6 p-5">
         <h2 className="card-title">Sauvegarde</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Exportez toute la bibliothèque, les éléments et les listes dans un fichier JSON. Sans compte, l'export et l'import de fichier JSON sont fermés.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Exporte toute la bibliothèque, les éléments et les listes dans un fichier JSON. Sans compte, l'export et l'import de fichier JSON sont fermés.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button className="btn btn-primary" onClick={exportJson}>Exporter (JSON)</button>
           <label className="btn cursor-pointer" onClickCapture={(e) => { if (!jsonPermis()) e.preventDefault(); }}>

@@ -75,7 +75,7 @@ function ListsPage() {
     }
   };
   const del = async () => {
-    if (!draft?.id || !(await ask({ title: "Mettre cette liste à la corbeille ?", message: "Vous pourrez la restaurer pendant 30 jours.", confirm: "Mettre à la corbeille", danger: true }))) return;
+    if (!draft?.id || !(await ask({ title: "Mettre cette liste à la corbeille ?", message: "Tu pourras la restaurer pendant 30 jours.", confirm: "Mettre à la corbeille", danger: true }))) return;
     const r = await write("set_deleted", { p_table: "lists", p_id: draft.id, p_deleted: true });
     if (r) {
       toast.success("Liste mise à la corbeille.");
@@ -95,10 +95,10 @@ function ListsPage() {
   }));
   const printFiche = () => {
     if (!draft?.id || dirty) {
-      toast.error("Enregistrez la liste avant d'éditer sa fiche.");
+      toast.error("Enregistre la liste avant d'éditer sa fiche.");
       return;
     }
-    exportListPdf(draft.name, ficheRows).catch(() => toast.error("Le PDF n'a pas pu être créé. Réessayez."));
+    exportListPdf(draft.name, ficheRows).catch(() => toast.error("Le PDF n'a pas pu être créé. Réessaie."));
   };
 
   const copy = async () => {
@@ -107,7 +107,7 @@ function ListsPage() {
       lignes: rows.map((r) => ({ nom: r.el?.name ?? "?", qte: r.it.quantity, unitaire: fmt(r.unit), surface: fmt(r.area, 3), total: fmt(r.unit * r.it.quantity) })),
       totQte: totN, totSurface: fmt(totA, 3), totPoids: fmt(totW), moyen: fmt(totA ? totW / totA : 0, 1),
     }));
-    toast.success("Détail copié : collez-le dans Excel, Word ou AutoCAD.");
+    toast.success("Détail copié : colle-le dans Excel, Word ou AutoCAD.");
   };
 
   return (
@@ -164,7 +164,7 @@ function ListsPage() {
                           {!r.el && <option value={r.it.element_id}>Élément introuvable</option>}
                         </select>
                         {r.el?.deleted_at && (
-                          <div className="mt-1 text-xs text-destructive">Élément dans la corbeille : restaurez-le ou retirez cette ligne.</div>
+                          <div className="mt-1 text-xs text-destructive">Élément dans la corbeille : restaure-le ou retire cette ligne.</div>
                         )}
                       </td>
                       <td><NumInput digits={0} ariaLabel={`Quantité de la ligne ${i + 1}`} value={r.it.quantity} invalid={!(r.it.quantity >= 1 && Number.isInteger(r.it.quantity))} onChange={(v) => setDraft({ ...draft, items: draft.items.map((x, j) => (j === i ? { ...x, quantity: v ?? 0 } : x)) })} /></td>
@@ -178,7 +178,7 @@ function ListsPage() {
             </div>
             <button
               className="btn btn-sm mt-3"
-              onClick={() => elements[0] ? setDraft({ ...draft, items: [...draft.items, { element_id: elements[0].id, quantity: 1 }] }) : toast.error("Créez d'abord un élément.")}
+              onClick={() => elements[0] ? setDraft({ ...draft, items: [...draft.items, { element_id: elements[0].id, quantity: 1 }] }) : toast.error("Crée d'abord un élément.")}
             >+ Ligne</button>
           </section>
 
@@ -205,7 +205,7 @@ function ListsPage() {
           </section>
         </div>
       ) : (
-        <div className="panel p-8 text-center text-muted-foreground">Sélectionnez ou créez une liste.</div>
+        <div className="panel p-8 text-center text-muted-foreground">Sélectionne ou crée une liste.</div>
       )}
     </div>
   );

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Éléments — Masse" },
-      { name: "description", content: "Composez vos éléments de façade et obtenez leur poids total et au m²." },
+      { name: "description", content: "Compose tes éléments de façade et obtiens leur poids total et au m²." },
       { property: "og:title", content: "Éléments — Masse" },
       { property: "og:description", content: "Poids d'éléments de façade calculé à partir de leurs composants." },
     ],
@@ -70,8 +70,8 @@ function ElementsPage() {
 
   useEffect(() => {
     if (!data) return;
-    if (selId === null && !draft && elements[0]) select(elements[0]);
-    else if (selId) {
+    // Rien n'est ouvert d'office : la bibliotheque est commune, on ne veut pas modifier l'element d'un collegue par erreur
+    if (selId) {
       // Rechargement des donnees (ex. retour sur l'onglet) : on ne remplace le brouillon
       // que s'il n'a pas de modifs en cours, sinon on ecraserait le travail de l'utilisateur
       const e = elements.find((x) => x.id === selId);
@@ -111,7 +111,7 @@ function ElementsPage() {
     if (pb) { toast.error(pb); return; }
     if (dirtyRef.current && !(await ask({
       title: "Dupliquer avec les modifications ?",
-      message: "La copie reprendra vos modifications, mais l'élément d'origine ne sera pas enregistré.",
+      message: "La copie reprendra tes modifications, mais l'élément d'origine ne sera pas enregistré.",
       confirm: "Dupliquer",
     }))) return;
     const r = await write("save_element", { p: { ...e, id: null, name: e.name + " (copie)" } });
@@ -132,8 +132,8 @@ function ElementsPage() {
     const ok = await ask({
       title: "Mettre cet élément à la corbeille ?",
       message: usedIn.length
-        ? `Il est utilisé dans ${usedIn.length > 1 ? "les listes" : "la liste"} : ${usedIn.join(", ")}. Il y restera signalé « dans la corbeille ».\nVous pourrez le restaurer pendant 30 jours.`
-        : "Vous pourrez le restaurer pendant 30 jours.",
+        ? `Il est utilisé dans ${usedIn.length > 1 ? "les listes" : "la liste"} : ${usedIn.join(", ")}. Il y restera signalé « dans la corbeille ».\nTu pourras le restaurer pendant 30 jours.`
+        : "Tu pourras le restaurer pendant 30 jours.",
       confirm: "Mettre à la corbeille",
       danger: true,
     });
@@ -183,7 +183,7 @@ function ElementsPage() {
         />
       ) : (
         <div className="panel flex flex-col items-center gap-3 p-10 text-center text-muted-foreground">
-          <p>Aucun élément ouvert.</p>
+          <p>{elements.length ? "Choisis un élément dans la liste, ou crées-en un." : "Aucun élément pour l'instant."}</p>
           <button className="btn btn-primary" onClick={() => { setSelId(null); setDraft(blank()); setBaseline(""); }}>
             {elements.length ? "Créer un élément" : "Créer mon premier élément"}
           </button>
@@ -249,7 +249,7 @@ function Editor({
   // Nouveau composant SANS materiau preselectionne : avant, le 1er de la liste (Acier, 2 mm)
   // etait compte d'office, avec le risque de garder un poids d'acier non voulu
   const addComp = () => {
-    if (!activeMats.length) { toast.error("Ajoutez d'abord un matériau à la bibliothèque."); return; }
+    if (!activeMats.length) { toast.error("Ajoute d'abord un matériau à la bibliothèque."); return; }
     update((d) => ({ ...d, components: [...d.components, { material_id: "", thickness_mm: 0, faces: 1, length_m: 1, count: 1, custom_area_m2: null, glass_composition: "" }] }));
   };
   // Premier choix de materiau : epaisseur de depart plausible selon la categorie
@@ -282,16 +282,16 @@ function Editor({
       lignes: res.lines.map((l) => ({ nom: l.m?.name ?? "?", mode: l.m ? MODES[l.m.mode].label : "", calcul: l.formula, kg: fmt(l.kg), part: fmt(res.subtotal ? (l.kg / res.subtotal) * 100 : 0, 1) })),
       sousTotal: fmt(res.subtotal), majLabel: `Majoration ${draft.markup_pct} %`, maj: fmt(res.markup), total: String(res.total), parM2: fmt(res.perM2),
     }));
-    toast.success("Détail copié : collez-le dans Excel, Word ou AutoCAD.");
+    toast.success("Détail copié : colle-le dans Excel, Word ou AutoCAD.");
   };
 
   // La fiche doit refleter ce qui est en base : pas d'impression d'un brouillon
   const printFiche = () => {
     if (!saved || dirty) {
-      toast.error("Enregistrez l'élément avant d'éditer sa fiche poids.");
+      toast.error("Enregistre l'élément avant d'éditer sa fiche poids.");
       return;
     }
-    exportElementPdf(draft, mats).catch(() => toast.error("Le PDF n'a pas pu être créé. Réessayez."));
+    exportElementPdf(draft, mats).catch(() => toast.error("Le PDF n'a pas pu être créé. Réessaie."));
   };
 
   return (
@@ -356,7 +356,7 @@ function Editor({
               onRemove={removeComp}
             />
           ))}
-          {!draft.components.length && <p className="text-sm text-muted-foreground">Aucun composant. Ajoutez-en un.</p>}
+          {!draft.components.length && <p className="text-sm text-muted-foreground">Aucun composant. Ajoutes-en un.</p>}
         </div>
       </section>
 

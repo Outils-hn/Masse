@@ -12,16 +12,16 @@ export const MAX_DIM_MM = 30000;
 
 export function elementProblems(el: ElementData, mats: Map<string, Material>): Problems {
   const p: Problems = {};
-  if (!el.name.trim()) p["name"] = "Donnez un nom à l'élément.";
+  if (!el.name.trim()) p["name"] = "Donne un nom à l'élément.";
   if (!(el.length_mm > 0)) p["length_mm"] = "La largeur doit être supérieure à 0.";
-  else if (el.length_mm > MAX_DIM_MM) p["length_mm"] = "Largeur supérieure à 30 m : vérifiez l'unité (mm).";
+  else if (el.length_mm > MAX_DIM_MM) p["length_mm"] = "Largeur supérieure à 30 m : vérifie l'unité (mm).";
   if (!(el.height_mm > 0)) p["height_mm"] = "La hauteur doit être supérieure à 0.";
-  else if (el.height_mm > MAX_DIM_MM) p["height_mm"] = "Hauteur supérieure à 30 m : vérifiez l'unité (mm).";
+  else if (el.height_mm > MAX_DIM_MM) p["height_mm"] = "Hauteur supérieure à 30 m : vérifie l'unité (mm).";
   if (!(el.markup_pct >= 0 && el.markup_pct <= 100)) p["markup_pct"] = "La majoration doit être comprise entre 0 et 100 %.";
   el.components.forEach((c, i) => {
     const k = (f: string) => `c${i}.${f}`;
     const m = mats.get(c.material_id);
-    if (!c.material_id) { p[k("material_id")] = `Composant ${i + 1} : choisissez un matériau.`; return; }
+    if (!c.material_id) { p[k("material_id")] = `Composant ${i + 1} : choisis un matériau.`; return; }
     if (!m) return;
     if (m.mode === "density") {
       if (m.category === "verre" && c.glass_composition.trim() && isNaN(glassThickness(c.glass_composition)))
@@ -30,7 +30,7 @@ export function elementProblems(el: ElementData, mats: Map<string, Material>): P
     }
     if (m.mode === "density" || m.mode === "surface") {
       if (!(c.faces >= 1 && isInt(c.faces))) p[k("faces")] = `Composant ${i + 1} : le nombre de faces doit être un entier (1, 2…).`;
-      if (c.custom_area_m2 != null && !(c.custom_area_m2 > 0)) p[k("custom_area_m2")] = `Composant ${i + 1} : la surface doit être supérieure à 0 (ou laissez vide).`;
+      if (c.custom_area_m2 != null && !(c.custom_area_m2 > 0)) p[k("custom_area_m2")] = `Composant ${i + 1} : la surface doit être supérieure à 0 (ou laisse vide).`;
     }
     if (m.mode === "linear" && !(c.length_m > 0)) p[k("length_m")] = `Composant ${i + 1} : la longueur doit être supérieure à 0.`;
     if ((m.mode === "linear" || m.mode === "unit") && !(c.count >= 1 && isInt(c.count)))
@@ -47,7 +47,7 @@ export function summary(p: Problems): string | null {
 }
 
 export function materialProblems(m: { name: string; value: number }): string | null {
-  if (!m.name.trim()) return "Donnez un nom au matériau.";
+  if (!m.name.trim()) return "Donne un nom au matériau.";
   if (!(m.value > 0)) return "La valeur du matériau doit être supérieure à 0.";
   return null;
 }
