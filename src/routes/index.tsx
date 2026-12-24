@@ -268,6 +268,8 @@ function Editor({
   const others = useMemo(() => activeMats.filter((x) => !(x.category in CATEGORIES)), [activeMats]);
   const res = elementResult(draft, mats);
   const nbProblems = Object.keys(problems).length;
+  // Valeur negative quelque part : le poids n'a pas de sens, on affiche un tiret plutot qu'un nombre faux
+  const impossible = res.lines.some((l) => l.kg < 0) || draft.length_mm < 0 || draft.height_mm < 0 || draft.markup_pct < 0;
 
   /** Ouvre Check avec une note deja redigee : element, dimensions et poids calcule. */
   const noterDansCheck = () => {
@@ -375,14 +377,15 @@ function Editor({
         <div className="mt-4 grid grid-cols-2 gap-4">
           <div className="key-box">
             <div className="key-label">Poids total</div>
-            <div className="big-num mt-2">{fmt(res.total, 0)}<span className="big-unit">kg</span></div>
+            <div className="big-num mt-2">{impossible ? "—" : fmt(res.total, 0)}<span className="big-unit">kg</span></div>
+            <div className="mt-1 text-xs text-muted-foreground">Arrondi au kg supérieur</div>
           </div>
           <div className="key-box">
             <div className="key-label">Poids au m²</div>
-            <div className="big-num mt-2">{fmt(res.perM2, 1)}<span className="big-unit">kg/m²</span></div>
+            <div className="big-num mt-2">{impossible ? "—" : fmt(res.perM2, 1)}<span className="big-unit">kg/m²</span></div>
           </div>
         </div>
-        {res.subtotal > 0 && (
+        {res.subtotal > 0 && !impossible && (
           <div className="mt-4 flex h-2 gap-px overflow-hidden rounded-full">
             {res.lines.map((l, i) => (
               <div key={i} title={`${l.m?.name} ${fmt((l.kg / res.subtotal) * 100, 1)} %`} style={{ width: `${(l.kg / res.subtotal) * 100}%`, background: SEG[i % SEG.length] }} />
@@ -397,12 +400,12 @@ function Editor({
                 <tr key={i}>
                   <td><span className="inline-block h-2.5 w-2.5 rounded-[2px]" style={{ background: SEG[i % SEG.length] }} /></td>
                   <td>{l.m?.name ?? <span className="text-muted-foreground">— à choisir —</span>}</td>
-                  <td className="num">{fmt(l.kg)}</td>
-                  <td className="num whitespace-nowrap">{fmt(res.subtotal ? (l.kg / res.subtotal) * 100 : 0, 1)} %</td>
+                  <td className="num">{l.kg < 0 ? "—" : fmt(l.kg)}</td>
+                  <td className="num whitespace-nowrap">{impossible ? "—" : `${fmt(res.subtotal ? (l.kg / res.subtotal) * 100 : 0, 1)} %`}</td>
                 </tr>
               ))}
-              <tr><td></td><td>Sous-total sans majoration</td><td className="num">{fmt(res.subtotal)}</td><td></td></tr>
-              <tr><td></td><td>Majoration {fmt(draft.markup_pct, 1)} %</td><td className="num">{fmt(res.markup)}</td><td></td></tr>
+              <tr><td></td><td>Sous-total sans majoration</td><td className="num">{impossible ? "—" : fmt(res.subtotal)}</td><td></td></tr>
+              <tr><td></td><td>Majoration {fmt(draft.markup_pct, 1)} %</td><td className="num">{impossible ? "—" : fmt(res.markup)}</td><td></td></tr>
             </tbody>
           </table>
         </div>
@@ -510,7 +513,7 @@ const ComponentRow = memo(function ComponentRow({
           <button className="btn btn-sm btn-danger" title="Retirer" aria-label={`Retirer le composant ${i + 1}`} onClick={() => onRemove(i)}>✕</button>
         </div>
       </div>
-      <p className="num mt-2 text-left text-xs text-muted-foreground">{formula}</p>
+      <p className="num mt-2 text-left text-xs text-muted-foreground">{e["material_id"] ? "" : formula}</p>
       {!isNaN(glass) && (
         <p className="text-xs text-muted-foreground">Verre {c.glass_composition} → {fmt(glass)} mm de verre (gaz et intercalaire négligés, PVB compté).</p>
       )}
